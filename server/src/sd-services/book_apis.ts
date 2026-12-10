@@ -179,6 +179,38 @@ export class book_apis {
         this.generatedMiddlewares
       )
     );
+
+    this.app['get'](
+      `${this.serviceBasePath}/book/exists`,
+      cookieParser(),
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'pre',
+        this.generatedMiddlewares
+      ),
+
+      async (req, res, next) => {
+        let bh: any = {};
+        try {
+          bh = this.sdService.__constructDefault(
+            { local: {}, input: {} },
+            req,
+            res,
+            next
+          );
+          let parentSpanInst = null;
+          bh = await this.existQuery(bh, parentSpanInst);
+          //appendnew_next_sd_S9zAu9KtRMkQNdDX
+        } catch (e) {
+          return await this.errorHandler(bh, e, 'sd_S9zAu9KtRMkQNdDX');
+        }
+      },
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'post',
+        this.generatedMiddlewares
+      )
+    );
     //appendnew_flow_book_apis_HttpIn
   }
   //   service flows_book_apis
@@ -205,7 +237,7 @@ export class book_apis {
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.books = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -281,7 +313,7 @@ export class book_apis {
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.result = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -378,7 +410,7 @@ export class book_apis {
         method: 'get',
         headers: {},
         followRedirects: true,
-        cookies: undefined,
+        cookies: {},
         authType: undefined,
         body: undefined,
         paytoqs: false,
@@ -502,7 +534,7 @@ export class book_apis {
         method: 'get',
         headers: {},
         followRedirects: true,
-        cookies: undefined,
+        cookies: {},
         authType: undefined,
         body: undefined,
         paytoqs: false,
@@ -680,7 +712,7 @@ VALUES (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -733,6 +765,153 @@ VALUES (
         spanInst,
         'addBookScript'
       );
+    }
+  }
+
+  async existQuery(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'existQuery',
+      parentSpanInst
+    );
+    try {
+      bh.local.exist_query = `
+SELECT EXISTS (
+    SELECT 1
+    FROM books
+    WHERE isbn = '${bh.input.query.isbn}'
+) AS book_exists
+`;
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.existSql(bh, parentSpanInst);
+      //appendnew_next_existQuery
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_9a2xvSB4lzM5W1OR',
+        spanInst,
+        'existQuery'
+      );
+    }
+  }
+
+  async existSql(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan('existSql', parentSpanInst);
+    try {
+      let configObj = this.sdService.getConfigObj(
+        'db-config',
+        'sd_nGyLTupDi90XWiKF'
+      );
+      let connectionName;
+      if (
+        configObj &&
+        configObj.hasOwnProperty('dbOption') &&
+        configObj.dbOption.hasOwnProperty('name')
+      ) {
+        connectionName = configObj.dbOption.name;
+      } else {
+        throw new Error('Cannot find the selected config name');
+      }
+      let params = [];
+      params = params ? params : [];
+      bh.local.response = await new GenericRDBMSOperations().executeSQL(
+        connectionName,
+        bh.local.exist_query,
+        params
+      );
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.existScript(bh, parentSpanInst);
+      //appendnew_next_existSql
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_nhTG1vC93wILUthm',
+        spanInst,
+        'existSql'
+      );
+    }
+  }
+
+  async existScript(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'existScript',
+      parentSpanInst
+    );
+    try {
+      bh.local.exists = bh.local.response[0].book_exists;
+      if (bh.local.exists == 1) {
+        bh.local.response = {
+          exists: 'true',
+        };
+      } else {
+        bh.local.response = {
+          exists: 'false',
+        };
+      }
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.checkBookExistSwitch(bh, parentSpanInst);
+      //appendnew_next_existScript
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_tXee8sxy9HlGFZYM',
+        spanInst,
+        'existScript'
+      );
+    }
+  }
+
+  async checkBookExistSwitch(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'checkBookExistSwitch',
+      parentSpanInst
+    );
+    try {
+      if (
+        this.sdService.operators['se'](bh.local.exists, 1, undefined, undefined)
+      ) {
+        bh = await this.bookExistTrueHttpOut(bh, parentSpanInst);
+      } else if (
+        this.sdService.operators['se'](bh.local.exists, 0, undefined, undefined)
+      ) {
+        bh = await this.bookExistFalseHttpOut(bh, parentSpanInst);
+      }
+      this.tracerService.sendData(spanInst, bh);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_w0CunywlZMcesMjE',
+        spanInst,
+        'checkBookExistSwitch'
+      );
+    }
+  }
+
+  async bookExistTrueHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.status(200).send(bh.local.response);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_5f6Wt131aBidFwx5');
+    }
+  }
+
+  async bookExistFalseHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.status(404).send(bh.local.response);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_cYW20PtuP2xxBmsQ');
     }
   }
 

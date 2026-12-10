@@ -1,4 +1,17 @@
 {
     "/books": {},
-    "/book-details-openlib": {}
+    "/book-details-openlib": {},
+    "/book/exists": {
+        "get": {
+            "summary": "",
+            "description": "",
+            "consumes": [],
+            "produces": [],
+            "parameters": [],
+            "responses": {},
+            "tags": [
+                "book_apis"
+            ]
+        }
+    }
 }

@@ -75,6 +75,7 @@
         "nodeType": "flow",
         "name": "findAllBooks",
         "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "queryType": "",
         "resultMap": {
             "type": "bh.local",
             "value": "books"
@@ -87,6 +88,7 @@
         "inputs": 1,
         "outputs": 1,
         "params": [],
+        "paramMappingObj": {},
         "dbType": "mysql",
         "functionName": "findAllBooks",
         "category": "Storage",
@@ -163,6 +165,7 @@
         "nodeType": "flow",
         "name": "addAuditRecord",
         "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "queryType": "",
         "resultMap": {
             "type": "bh.local",
             "value": "result"
@@ -175,11 +178,12 @@
         "inputs": 1,
         "outputs": 1,
         "params": [],
+        "paramMappingObj": {},
         "dbType": "mysql",
         "functionName": "addAuditRecord",
         "category": "Storage",
         "x": 805,
-        "y": 180,
+        "y": 140,
         "wires": [
             [
                 "sd_6rw7UAKLXjcbKTj8"
@@ -201,7 +205,7 @@
         "functionName": "logAuditDbOperation",
         "category": "Function",
         "x": 945,
-        "y": 180,
+        "y": 140,
         "wires": [
             []
         ],
@@ -287,6 +291,7 @@
         "nodeType": "flow",
         "name": "getBookDetailsOpenLib",
         "method": "get",
+        "methodMapping": "",
         "methodMappingObj": {},
         "urlMapping": "bh.local.openlib_isbn_url",
         "urlMappingObj": {
@@ -294,7 +299,9 @@
             "mapVarValue": "openlib_isbn_url"
         },
         "ret": "json",
+        "retMapping": "",
         "retMappingObj": {},
+        "reqBody": "",
         "reqBodyObj": {
             "mapVarType": "bh",
             "mapVarValue": ""
@@ -306,11 +313,16 @@
         },
         "headers": {},
         "headersObj": [],
+        "headerMapping": "",
         "headerMappingObj": {},
         "params": {},
         "paramsObj": [],
+        "paramMapping": "",
         "paramMappingObj": {},
+        "authType": "",
         "useAuthTypeMappingObj": {},
+        "useAuthTypeMap": {},
+        "useAuthType": "",
         "useAuthUsername": "",
         "useAuthUsernameMappingObj": "",
         "useAuthPassword": "",
@@ -326,6 +338,7 @@
         "proxy": "",
         "useProxy": false,
         "usetls": false,
+        "cookies": [],
         "cookiesMapObj": {},
         "cookiesList": {},
         "switchStates": {
@@ -453,6 +466,7 @@
             "send": "bh.local.book_details"
         },
         "dataModelIsArray": false,
+        "cookies": [],
         "inputs": 1,
         "outputs": 0,
         "erd": "",
@@ -509,6 +523,7 @@
         "nodeType": "flow",
         "name": "getAuthor",
         "method": "get",
+        "methodMapping": "",
         "methodMappingObj": {},
         "urlMapping": "bh.local.authors_url",
         "urlMappingObj": {
@@ -516,7 +531,9 @@
             "mapVarValue": "authors_url"
         },
         "ret": "json",
+        "retMapping": "",
         "retMappingObj": {},
+        "reqBody": "",
         "reqBodyObj": {
             "mapVarType": "bh",
             "mapVarValue": ""
@@ -528,11 +545,16 @@
         },
         "headers": {},
         "headersObj": [],
+        "headerMapping": "",
         "headerMappingObj": {},
         "params": {},
         "paramsObj": [],
+        "paramMapping": "",
         "paramMappingObj": {},
+        "authType": "",
         "useAuthTypeMappingObj": {},
+        "useAuthTypeMap": {},
+        "useAuthType": "",
         "useAuthUsername": "",
         "useAuthUsernameMappingObj": "",
         "useAuthPassword": "",
@@ -548,6 +570,7 @@
         "proxy": "",
         "useProxy": false,
         "usetls": false,
+        "cookies": [],
         "cookiesMapObj": {},
         "cookiesList": {},
         "switchStates": {
@@ -613,6 +636,7 @@
         "acceptFileUpload": false,
         "useDataModel": false,
         "dataModelIsArray": false,
+        "uploadFileOptions": "",
         "erd": "",
         "erdName": "",
         "entity": "",
@@ -688,6 +712,7 @@
         "nodeType": "flow",
         "name": "addBookSQL",
         "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "queryType": "",
         "resultMap": {
             "type": "bh.local",
             "value": "response"
@@ -700,6 +725,7 @@
         "inputs": 1,
         "outputs": 1,
         "params": [],
+        "paramMappingObj": {},
         "dbType": "mysql",
         "functionName": "addBookSql",
         "category": "Storage",
@@ -741,6 +767,7 @@
             "send": "bh.local.response"
         },
         "dataModelIsArray": false,
+        "cookies": [],
         "inputs": 1,
         "outputs": 0,
         "erd": "",
@@ -759,7 +786,7 @@
         },
         "functionName": "addBookHttpOut",
         "category": "HTTP",
-        "x": 560,
+        "x": 625,
         "y": 180,
         "wires": [],
         "__n_excludedFromValidation__": {},
@@ -858,6 +885,288 @@
             ],
             [
                 "sd_ZS9OPNmbmqPz1TiE"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_S9zAu9KtRMkQNdDX",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "bookExist",
+        "path": "/book/exists",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 120,
+        "y": 540,
+        "wires": [
+            [
+                "sd_9a2xvSB4lzM5W1OR"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis",
+        "functionName": "sd_S9zAu9KtRMkQNdDX"
+    },
+    {
+        "id": "sd_9a2xvSB4lzM5W1OR",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "existQuery",
+        "script": "bh.local.exist_query = `\nSELECT EXISTS (\n    SELECT 1\n    FROM books\n    WHERE isbn = '${bh.input.query.isbn}'\n) AS book_exists\n`;",
+        "functionName": "existQuery",
+        "category": "Function",
+        "x": 225,
+        "y": 540,
+        "wires": [
+            [
+                "sd_nhTG1vC93wILUthm"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_nhTG1vC93wILUthm",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "existSQL",
+        "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "response"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "exist_query"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "mysql",
+        "functionName": "existSql",
+        "category": "Storage",
+        "x": 325,
+        "y": 540,
+        "wires": [
+            [
+                "sd_tXee8sxy9HlGFZYM"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_w0CunywlZMcesMjE",
+        "type": "Switch",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "checkBookExistSwitch",
+        "property": "exists",
+        "propertyType": "bh.local",
+        "propertyGv": "bh.local.exists",
+        "rules": [
+            {
+                "t": "se",
+                "v": "1",
+                "vt": "num",
+                "gv": "1"
+            },
+            {
+                "t": "se",
+                "v": "0",
+                "vt": "num",
+                "gv": "0"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "functionName": "checkBookExistSwitch",
+        "category": "Function",
+        "x": 505,
+        "y": 540,
+        "wires": [
+            [
+                "sd_5f6Wt131aBidFwx5"
+            ],
+            [
+                "sd_cYW20PtuP2xxBmsQ"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_5f6Wt131aBidFwx5",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "bookExistTrueHttpOut",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "response",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "obj": "bh.local.response",
+            "send": "bh.local.response"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "bookExistTrueHttpOut",
+        "category": "HTTP",
+        "x": 645,
+        "y": 500,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_cYW20PtuP2xxBmsQ",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "bookExistFalseHttpOut",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "response",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 404,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 404,
+            "obj": "bh.local.response",
+            "send": "bh.local.response"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "bookExistFalseHttpOut",
+        "category": "HTTP",
+        "x": 645,
+        "y": 600,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_tXee8sxy9HlGFZYM",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "existScript",
+        "script": "bh.local.exists=bh.local.response[0].book_exists\nif(bh.local.exists==1){\n    bh.local.response={\n        exists:\"true\"\n    }\n}else{\n       bh.local.response={\n        exists:\"false\"\n    } \n}",
+        "functionName": "existScript",
+        "category": "Function",
+        "x": 405,
+        "y": 540,
+        "wires": [
+            [
+                "sd_w0CunywlZMcesMjE"
             ]
         ],
         "__n_excludedFromValidation__": {},
