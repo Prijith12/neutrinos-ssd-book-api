@@ -23,7 +23,7 @@
         "y": 102.8125,
         "wires": [
             [
-                "sd_Tp9jNbUvUZ1kJnAn"
+                "sd_C9VRO0iOLqxUzNzT"
             ]
         ],
         "__n_excludedFromValidation__": {},
@@ -38,8 +38,8 @@
         "inputs": 1,
         "outputs": 1,
         "category": "Middleware",
-        "x": 474.1875,
-        "y": 103.90625,
+        "x": 701,
+        "y": 102.8125,
         "wires": [
             [
                 "ssd_global_middleware_end_id"
@@ -58,7 +58,7 @@
         "inputs": 1,
         "outputs": 0,
         "category": "Middleware",
-        "x": 657.84375,
+        "x": 841,
         "y": 102.8125,
         "wires": [],
         "__n_excludedFromValidation__": {},
@@ -76,22 +76,221 @@
         "editableListData": {
             "methods": [],
             "allowedHeaders": [],
-            "exposedHeaders": []
+            "exposedHeaders": [],
+            "origin": [
+                {
+                    "key": "http://localhost:4200",
+                    "rowId": "sd_70RwFh7nVeUmGgix",
+                    "valid": true,
+                    "type": "str"
+                }
+            ]
         },
-        "showOriginToggleButton": true,
-        "credentials": false,
+        "showOriginToggleButton": false,
+        "credentials": true,
         "maxAge": "",
         "preflightContinue": false,
         "optionsSuccessStatus": "",
-        "functionName": "bookAPisMiddleWare",
+        "functionName": "cors",
         "category": "Global",
-        "x": 308.890625,
-        "y": 103.78125,
+        "x": 561,
+        "y": 102.8125,
         "wires": [
             [
                 "ssd_global_next_id"
             ]
         ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_7EmxxOk703exD5hF",
+        "type": "GlobalSession",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "middleware",
+        "name": "Global Session",
+        "cookieDomain": "",
+        "cookieSecure": false,
+        "cookieExpires": "",
+        "cookieHttpOnly": false,
+        "cookieMaxAge": "15 * 24 * 60 * 60 * 1000 ",
+        "cookiePath": "",
+        "cookieSameSite": "\"lax\"",
+        "proxy": false,
+        "resave": false,
+        "rolling": false,
+        "saveUninitialized": false,
+        "secret": "\"qPXoLFLDtk\"",
+        "dbConnectionName": "",
+        "unset": "keep",
+        "db": "",
+        "store": "",
+        "functionName": "sd_7EmxxOk703exD5hF",
+        "category": "Global",
+        "x": 421,
+        "y": 102.8125,
+        "wires": [
+            [
+                "sd_Tp9jNbUvUZ1kJnAn"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "secret": {
+                "type": "str",
+                "value": "qPXoLFLDtk"
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_C9VRO0iOLqxUzNzT",
+        "type": "ids:hrefstart",
+        "z": "ssd_mw_ws",
+        "name": "ids:hrefstart",
+        "inputs": 1,
+        "outputs": 1,
+        "category": "Service",
+        "x": 281,
+        "y": 102.8125,
+        "wires": [
+            [
+                "sd_7EmxxOk703exD5hF"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "functionName": "sd_C9VRO0iOLqxUzNzT"
+    },
+    {
+        "id": "sd_4HKbxN7d0AL4hOxF",
+        "type": "RouteMiddlewareStart",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "IDSAuthroizedAPIs",
+        "inputs": 0,
+        "outputs": 1,
+        "category": "Middleware",
+        "x": 141,
+        "y": 212.8125,
+        "wires": [
+            [
+                "sd_ISirC5Fy6p3Du7i8"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_ISirC5Fy6p3Du7i8",
+        "type": "ids:Authorize",
+        "z": "ssd_mw_ws",
+        "name": "ids:Authorize",
+        "inputs": 1,
+        "outputs": 1,
+        "category": "Service",
+        "x": 281,
+        "y": 212.8125,
+        "wires": [
+            [
+                "sd_jK1yTPs7foxJ0sF9"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "functionName": "sd_ISirC5Fy6p3Du7i8"
+    },
+    {
+        "id": "sd_jK1yTPs7foxJ0sF9",
+        "type": "Next",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "category": "Middleware",
+        "x": 421,
+        "y": 212.8125,
+        "wires": [
+            [
+                "sd_mSMwUAx7kHUdyb5B"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_mSMwUAx7kHUdyb5B",
+        "type": "RouteMiddlewareEnd",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 0,
+        "category": "Middleware",
+        "x": 561,
+        "y": 212.8125,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_LIkbR3jP9IiNOXFT",
+        "type": "RouteMiddlewareStart",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "isAdminMiddleware",
+        "inputs": 0,
+        "outputs": 1,
+        "category": "Middleware",
+        "x": 165,
+        "y": 320,
+        "wires": [
+            [
+                "sd_feqKZnVipuTm7nCX"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_feqKZnVipuTm7nCX",
+        "type": "Next",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 1,
+        "category": "Middleware",
+        "x": 315,
+        "y": 320,
+        "wires": [
+            [
+                "sd_Cl9EU4Pfv4nbqCzH"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true
+    },
+    {
+        "id": "sd_Cl9EU4Pfv4nbqCzH",
+        "type": "RouteMiddlewareEnd",
+        "z": "ssd_mw_ws",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "",
+        "inputs": 1,
+        "outputs": 0,
+        "category": "Middleware",
+        "x": 465,
+        "y": 320,
+        "wires": [],
         "__n_excludedFromValidation__": {},
         "generateNext": true
     }

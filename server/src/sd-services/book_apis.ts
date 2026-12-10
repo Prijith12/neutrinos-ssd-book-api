@@ -153,7 +153,7 @@ export class book_apis {
       `${this.serviceBasePath}/books`,
       cookieParser(),
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'pre',
         this.generatedMiddlewares
       ),
@@ -175,7 +175,7 @@ export class book_apis {
         }
       },
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'post',
         this.generatedMiddlewares
       )
@@ -249,7 +249,7 @@ export class book_apis {
       `${this.serviceBasePath}/book-id`,
       cookieParser(),
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'pre',
         this.generatedMiddlewares
       ),
@@ -264,14 +264,14 @@ export class book_apis {
             next
           );
           let parentSpanInst = null;
-          bh = await this.updateQuery(bh, parentSpanInst);
+          bh = await this.getSession(bh, parentSpanInst);
           //appendnew_next_sd_IMADnhxwj7B8d57c
         } catch (e) {
           return await this.errorHandler(bh, e, 'sd_IMADnhxwj7B8d57c');
         }
       },
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'post',
         this.generatedMiddlewares
       )
@@ -313,7 +313,7 @@ export class book_apis {
       `${this.serviceBasePath}/audits`,
       cookieParser(),
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'pre',
         this.generatedMiddlewares
       ),
@@ -335,7 +335,7 @@ export class book_apis {
         }
       },
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'post',
         this.generatedMiddlewares
       )
@@ -345,7 +345,7 @@ export class book_apis {
       `${this.serviceBasePath}/audits/report/pdf`,
       cookieParser(),
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'pre',
         this.generatedMiddlewares
       ),
@@ -367,7 +367,7 @@ export class book_apis {
         }
       },
       this.sdService.getMiddlesWaresBySequenceId(
-        null,
+        'IDSAuthroizedAPIs',
         'post',
         this.generatedMiddlewares
       )
@@ -492,7 +492,7 @@ export class book_apis {
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.result = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -970,7 +970,7 @@ SELECT EXISTS (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -1114,7 +1114,7 @@ SELECT EXISTS (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -1143,6 +1143,54 @@ SELECT EXISTS (
       return bh;
     } catch (e) {
       return await this.errorHandler(bh, e, 'sd_wXrOFQ9vXNEmh5in');
+    }
+  }
+
+  async getSession(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'getSession',
+      parentSpanInst
+    );
+    try {
+      let requestObject = bh.web.req;
+      if (requestObject.session) {
+        bh.local.session_data = JSON.parse(
+          JSON.stringify(requestObject.session)
+        );
+      }
+
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.getUserId(bh, parentSpanInst);
+      //appendnew_next_getSession
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_c9Hfqm70aUa0AM3c',
+        spanInst,
+        'getSession'
+      );
+    }
+  }
+
+  async getUserId(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan('getUserId', parentSpanInst);
+    try {
+      console.log(bh.local.session_data.data.userInfo.sub.accountId);
+      bh.local.user_id = bh.local.session_data.data.userInfo.sub.accountId;
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.updateQuery(bh, parentSpanInst);
+      //appendnew_next_getUserId
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_KoCJVpleS5XgdRml',
+        spanInst,
+        'getUserId'
+      );
     }
   }
 
@@ -1203,7 +1251,7 @@ SELECT EXISTS (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -1231,7 +1279,7 @@ SELECT EXISTS (
       parentSpanInst
     );
     try {
-      bh.local.sql_query = `insert into audits(operation,resource_id,user_id) values('update book',${bh.input.query.id},null)`;
+      bh.local.sql_query = `insert into audits(operation,resource_id,user_id) values('update book',${bh.input.query.id},'${bh.local.user_id}')`;
       this.tracerService.sendData(spanInst, bh);
       bh = await this.callAuditTrigger(bh, parentSpanInst);
       //appendnew_next_auditQueryForUpdate
@@ -1318,7 +1366,7 @@ SELECT EXISTS (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -1370,7 +1418,7 @@ SELECT EXISTS (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -1419,7 +1467,7 @@ SELECT EXISTS (
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = [];
+      let params = undefined;
       params = params ? params : [];
       bh.local.response = await new GenericRDBMSOperations().executeSQL(
         connectionName,
