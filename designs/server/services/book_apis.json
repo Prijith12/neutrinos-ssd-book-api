@@ -30,7 +30,6 @@
         "acceptFileUpload": false,
         "useDataModel": false,
         "dataModelIsArray": false,
-        "uploadFileOptions": "",
         "erd": "",
         "erdName": "",
         "entity": "",
@@ -165,7 +164,6 @@
         "nodeType": "flow",
         "name": "addAuditRecord",
         "databaseConfig": "sd_nGyLTupDi90XWiKF",
-        "queryType": "",
         "resultMap": {
             "type": "bh.local",
             "value": "result"
@@ -178,33 +176,10 @@
         "inputs": 1,
         "outputs": 1,
         "params": [],
-        "paramMappingObj": {},
         "dbType": "mysql",
         "functionName": "addAuditRecord",
         "category": "Storage",
-        "x": 805,
-        "y": 140,
-        "wires": [
-            [
-                "sd_6rw7UAKLXjcbKTj8"
-            ]
-        ],
-        "__n_excludedFromValidation__": {},
-        "generateNext": false,
-        "serviceName": "book_apis",
-        "generated": true
-    },
-    {
-        "id": "sd_6rw7UAKLXjcbKTj8",
-        "type": "Script",
-        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
-        "viewType": "common",
-        "nodeType": "flow",
-        "name": "logAuditDBOperation",
-        "script": "console.log(\"Audit DB\"+bh.local.result);",
-        "functionName": "logAuditDbOperation",
-        "category": "Function",
-        "x": 945,
+        "x": 885,
         "y": 140,
         "wires": [
             []
@@ -786,7 +761,7 @@
         },
         "functionName": "addBookHttpOut",
         "category": "HTTP",
-        "x": 625,
+        "x": 605,
         "y": 180,
         "wires": [],
         "__n_excludedFromValidation__": {},
@@ -1169,6 +1144,911 @@
                 "sd_w0CunywlZMcesMjE"
             ]
         ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_3yTIxZGzjlYRzcXO",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "getBookById",
+        "path": "/book-id",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 125,
+        "y": 680,
+        "wires": [
+            [
+                "sd_TnR8Encc0rlpOxJ7"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis",
+        "functionName": "sd_3yTIxZGzjlYRzcXO"
+    },
+    {
+        "id": "sd_TnR8Encc0rlpOxJ7",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "getByIdQuery",
+        "script": "bh.local.get_by_id=`select * from books where id=${bh.input.query.id}`",
+        "functionName": "getByIdQuery",
+        "category": "Function",
+        "x": 240,
+        "y": 680,
+        "wires": [
+            [
+                "sd_kEcSEUqPmmW8R2Tw"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_wXrOFQ9vXNEmh5in",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "getBookByIdHttpOut",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "response",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "obj": "bh.local.response",
+            "send": "bh.local.response"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "getBookByIdHttpOut",
+        "category": "HTTP",
+        "x": 465,
+        "y": 680,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_kEcSEUqPmmW8R2Tw",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "getBookIdSql",
+        "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "response"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "get_by_id"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "mysql",
+        "functionName": "getBookIdSql",
+        "category": "Storage",
+        "x": 340,
+        "y": 680,
+        "wires": [
+            [
+                "sd_wXrOFQ9vXNEmh5in"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_IMADnhxwj7B8d57c",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "updateBook",
+        "path": "/book-id",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "put",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 120,
+        "y": 820,
+        "wires": [
+            [
+                "sd_xGes3X8zCzVnEraW"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis",
+        "functionName": "sd_IMADnhxwj7B8d57c"
+    },
+    {
+        "id": "sd_xGes3X8zCzVnEraW",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "updateQuery",
+        "script": "bh.local.record = {\n    isbn: bh.input.body.isbn,\n    title: bh.input.body.title,\n    author: bh.input.body.author,\n    published_year: bh.input.body.published_year\n};\n\nbh.local.update_query = `\n    UPDATE books\n    SET\n        isbn = '${bh.local.record.isbn}',\n        title = '${bh.local.record.title}',\n        author = '${bh.local.record.author}',\n        published_year = ${bh.local.record.published_year}\n    WHERE id = ${bh.input.query.id}\n`;",
+        "functionName": "updateQuery",
+        "category": "Function",
+        "x": 220,
+        "y": 820,
+        "wires": [
+            [
+                "sd_2fJgm2EhE9eZaHDV"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_2fJgm2EhE9eZaHDV",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "updateRecSql",
+        "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "response"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "update_query"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "mysql",
+        "functionName": "updateRecSql",
+        "category": "Storage",
+        "x": 325,
+        "y": 820,
+        "wires": [
+            [
+                "sd_PpGxLbzLwkSDhU8h"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_9aFXDny19Cq1eeaF",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "updateHttpOut",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "response",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "obj": "bh.local.response",
+            "send": "bh.local.response"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "updateHttpOut",
+        "category": "HTTP",
+        "x": 625,
+        "y": 820,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_mAdyZdGxwzmMAiNU",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "deleteBook",
+        "path": "/book-id",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "delete",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 120,
+        "y": 960,
+        "wires": [
+            [
+                "sd_bHvFpZGXgezRvuM2"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis",
+        "functionName": "sd_mAdyZdGxwzmMAiNU"
+    },
+    {
+        "id": "sd_bHvFpZGXgezRvuM2",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "deleteQuery",
+        "script": "bh.local.delete_query=`delete from books where id=${bh.input.query.id}`",
+        "functionName": "deleteQuery",
+        "category": "Function",
+        "x": 225,
+        "y": 960,
+        "wires": [
+            [
+                "sd_l3OwmDBVQW2ePwwe"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_l3OwmDBVQW2ePwwe",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "deleteSql",
+        "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "response"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "bh.local",
+            "value": "delete_query"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "mysql",
+        "functionName": "deleteSql",
+        "category": "Storage",
+        "x": 325,
+        "y": 960,
+        "wires": [
+            [
+                "sd_HlnP9Th6SmuTIV0X"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_HlnP9Th6SmuTIV0X",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "deleteBookHttpOut",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "response",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "obj": "bh.local.response",
+            "send": "bh.local.response"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "deleteBookHttpOut",
+        "category": "HTTP",
+        "x": 445,
+        "y": 960,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_J9qiAhQ2DCcXIvyx",
+        "type": "Start",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "client-server",
+        "nodeType": "start",
+        "name": "callAudit",
+        "outputs": 1,
+        "inputVariables": [],
+        "localVariables": [],
+        "accept_bh": true,
+        "functionName": "callAudit",
+        "category": "General",
+        "x": 745,
+        "y": 140,
+        "wires": [
+            [
+                "sd_2lotCUu66hk2AHKV"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis"
+    },
+    {
+        "id": "sd_rOYEbtiV9AVGE7Dt",
+        "type": "CallService",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "callAuditTrigger",
+        "outputs": 1,
+        "isValidNode": true,
+        "noerr": 0,
+        "service": {
+            "id": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+            "type": "tab",
+            "createdDate": "2026-12-09T11:52:49.766Z",
+            "label": "book_apis",
+            "disabled": false,
+            "info": "",
+            "functionSeq": 0
+        },
+        "flow": {
+            "flowId": "sd_J9qiAhQ2DCcXIvyx",
+            "flowName": "callAudit"
+        },
+        "inputVariables": [],
+        "bhVariables": [],
+        "outputMapping": [],
+        "callService": "./book_apis",
+        "startName": "callAudit",
+        "inputParams": [
+            "bh"
+        ],
+        "accept_bh": true,
+        "functionName": "callAuditTrigger",
+        "category": "General",
+        "x": 525,
+        "y": 820,
+        "wires": [
+            [
+                "sd_9aFXDny19Cq1eeaF"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_PpGxLbzLwkSDhU8h",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "auditQueryForUpdate",
+        "script": "bh.local.sql_query=`insert into audits(operation,resource_id,user_id) values('update book',${bh.input.query.id},null)`",
+        "functionName": "auditQueryForUpdate",
+        "category": "Function",
+        "x": 425,
+        "y": 820,
+        "wires": [
+            [
+                "sd_rOYEbtiV9AVGE7Dt"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_5GOHaKUqTFcj7qM2",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "auditsHttpIn",
+        "path": "/audits",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 105,
+        "y": 1120,
+        "wires": [
+            [
+                "sd_u4p5budWFaB2BAew"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis",
+        "functionName": "sd_5GOHaKUqTFcj7qM2"
+    },
+    {
+        "id": "sd_u4p5budWFaB2BAew",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "auditsRecords",
+        "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "response"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "str",
+            "value": "select * from audits"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "mysql",
+        "functionName": "auditsRecords",
+        "category": "Storage",
+        "x": 225,
+        "y": 1120,
+        "wires": [
+            [
+                "sd_zazwgjHBCHVGN6QW"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_zazwgjHBCHVGN6QW",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "auditsHttpOut",
+        "headers": {},
+        "responseBody": {
+            "type": "bh.local",
+            "value": "response",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "obj": "bh.local.response",
+            "send": "bh.local.response"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "auditsHttpOut",
+        "category": "HTTP",
+        "x": 360,
+        "y": 1120,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_k4npRjUAVxAoXpEK",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "auditPdf",
+        "path": "/audits/report/pdf",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 120,
+        "y": 1260,
+        "wires": [
+            [
+                "sd_bcLeOpYn4aRSS3st"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "book_apis",
+        "functionName": "sd_k4npRjUAVxAoXpEK"
+    },
+    {
+        "id": "sd_e7IUkCjt5U069YRo",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "auditPdfScript",
+        "script": "\nconst puppeteer = require(\"puppeteer\");\n\n\nlet audits = bh.local.response;\n\n\n\n\nif (typeof audits === \"string\") {\n    audits = JSON.parse(audits);\n}\n\n\nif (!Array.isArray(audits)) {\n    throw new Error(\"Audit response is not an array\");\n}\n\n\nfunction generateHTML(audits) {\n\n    return `\n    <!DOCTYPE html>\n    <html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>Audit Report</title>\n\n        <style>\n            body {\n                font-family: Arial, sans-serif;\n                margin: 20px;\n            }\n\n            h1 {\n                text-align: center;\n            }\n\n            table {\n                width: 100%;\n                border-collapse: collapse;\n                margin-top: 20px;\n            }\n\n            th, td {\n                border: 1px solid #ddd;\n                padding: 8px;\n                text-align: left;\n            }\n\n            th {\n                background-color: #f4f4f4;\n            }\n\n            tr:nth-child(even) {\n                background-color: #f9f9f9;\n            }\n        </style>\n    </head>\n\n    <body>\n\n        <h1>Audit Report</h1>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>ID</th>\n                    <th>Timestamp</th>\n                    <th>Operation</th>\n                    <th>Resource ID</th>\n                    <th>User ID</th>\n                </tr>\n            </thead>\n\n            <tbody>\n\n                ${audits.map(audit => `\n                    <tr>\n                        <td>${audit.id ?? \"N/A\"}</td>\n                        <td>${audit.created_at ?? \"N/A\"}</td>\n                        <td>${audit.operation ?? \"N/A\"}</td>\n                        <td>${audit.resource_id ?? \"N/A\"}</td>\n                        <td>${audit.user_id?? \"N/A\"}</td>\n                    </tr>\n                `).join(\"\")}\n\n            </tbody>\n        </table>\n\n    </body>\n    </html>\n    `;\n}\n\n// 5. Generate PDF Buffer\nasync function generateAuditPDF(audits) {\n\n    const htmlContent = generateHTML(audits);\n\n    const browser = await puppeteer.launch();\n\n    try {\n\n        const page = await browser.newPage();\n\n        await page.setContent(htmlContent, {\n            waitUntil: \"networkidle0\"\n        });\n\n        const pdfBuffer = await page.pdf({\n            format: \"A4\",\n            printBackground: true\n        });\n\n        // Store PDF Buffer in Neutrinos\n        bh.local.pdf_buffer = pdfBuffer;\n\n        console.log(\"PDF generated successfully\");\n        console.log(\"PDF Buffer size:\", pdfBuffer.length);\n\n    } finally {\n        await browser.close();\n    }\n}\n\n// 6. Execute\nawait generateAuditPDF(audits);\n",
+        "functionName": "auditPdfScript",
+        "category": "Function",
+        "x": 325,
+        "y": 1260,
+        "wires": [
+            [
+                "sd_Out5junUTW0kzYvh"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_bcLeOpYn4aRSS3st",
+        "type": "ExecuteSql",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "auditsSql",
+        "databaseConfig": "sd_nGyLTupDi90XWiKF",
+        "resultMap": {
+            "type": "bh.local",
+            "value": "response"
+        },
+        "multipleQuery": "",
+        "singleQuery": {
+            "type": "str",
+            "value": "select * from audits"
+        },
+        "inputs": 1,
+        "outputs": 1,
+        "params": [],
+        "dbType": "mysql",
+        "functionName": "auditsSql",
+        "category": "Storage",
+        "x": 225,
+        "y": 1260,
+        "wires": [
+            [
+                "sd_e7IUkCjt5U069YRo"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "book_apis",
+        "generated": true
+    },
+    {
+        "id": "sd_Out5junUTW0kzYvh",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "auditPdfHttpOut",
+        "headers": {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": "attachment; filename=\"audit-report.pdf\""
+        },
+        "responseBody": {
+            "type": "bh.local",
+            "value": "pdf_buffer",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "bin",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "bin": "bh.local.pdf_buffer"
+        },
+        "dataModelIsArray": false,
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/pdf",
+                    "rowId": "sd_Q2iRojiCpmAlEULe",
+                    "valid": true
+                },
+                {
+                    "key": "Content-Disposition",
+                    "value": "attachment; filename=\"audit-report.pdf\"",
+                    "rowId": "sd_4tL5SZ4nZNGbjFRv",
+                    "valid": true
+                }
+            ],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "auditPdfHttpOut",
+        "category": "HTTP",
+        "x": 420,
+        "y": 1260,
+        "wires": [],
         "__n_excludedFromValidation__": {},
         "generateNext": false,
         "serviceName": "book_apis",

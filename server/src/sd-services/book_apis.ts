@@ -5,6 +5,7 @@ let instance = null;
 
 import cookieParser from 'cookie-parser'; //_splitter_
 import { dirname } from 'path'; //_splitter_
+import { Readable } from 'stream'; //_splitter_
 import { fileURLToPath } from 'url'; //_splitter_
 import { SDBaseService } from '../services/SDBaseService'; //_splitter_
 import { TracerService } from '../services/TracerService'; //_splitter_
@@ -211,10 +212,188 @@ export class book_apis {
         this.generatedMiddlewares
       )
     );
+
+    this.app['get'](
+      `${this.serviceBasePath}/book-id`,
+      cookieParser(),
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'pre',
+        this.generatedMiddlewares
+      ),
+
+      async (req, res, next) => {
+        let bh: any = {};
+        try {
+          bh = this.sdService.__constructDefault(
+            { local: {}, input: {} },
+            req,
+            res,
+            next
+          );
+          let parentSpanInst = null;
+          bh = await this.getByIdQuery(bh, parentSpanInst);
+          //appendnew_next_sd_3yTIxZGzjlYRzcXO
+        } catch (e) {
+          return await this.errorHandler(bh, e, 'sd_3yTIxZGzjlYRzcXO');
+        }
+      },
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'post',
+        this.generatedMiddlewares
+      )
+    );
+
+    this.app['put'](
+      `${this.serviceBasePath}/book-id`,
+      cookieParser(),
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'pre',
+        this.generatedMiddlewares
+      ),
+
+      async (req, res, next) => {
+        let bh: any = {};
+        try {
+          bh = this.sdService.__constructDefault(
+            { local: {}, input: {} },
+            req,
+            res,
+            next
+          );
+          let parentSpanInst = null;
+          bh = await this.updateQuery(bh, parentSpanInst);
+          //appendnew_next_sd_IMADnhxwj7B8d57c
+        } catch (e) {
+          return await this.errorHandler(bh, e, 'sd_IMADnhxwj7B8d57c');
+        }
+      },
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'post',
+        this.generatedMiddlewares
+      )
+    );
+
+    this.app['delete'](
+      `${this.serviceBasePath}/book-id`,
+      cookieParser(),
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'pre',
+        this.generatedMiddlewares
+      ),
+
+      async (req, res, next) => {
+        let bh: any = {};
+        try {
+          bh = this.sdService.__constructDefault(
+            { local: {}, input: {} },
+            req,
+            res,
+            next
+          );
+          let parentSpanInst = null;
+          bh = await this.deleteQuery(bh, parentSpanInst);
+          //appendnew_next_sd_mAdyZdGxwzmMAiNU
+        } catch (e) {
+          return await this.errorHandler(bh, e, 'sd_mAdyZdGxwzmMAiNU');
+        }
+      },
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'post',
+        this.generatedMiddlewares
+      )
+    );
+
+    this.app['get'](
+      `${this.serviceBasePath}/audits`,
+      cookieParser(),
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'pre',
+        this.generatedMiddlewares
+      ),
+
+      async (req, res, next) => {
+        let bh: any = {};
+        try {
+          bh = this.sdService.__constructDefault(
+            { local: {}, input: {} },
+            req,
+            res,
+            next
+          );
+          let parentSpanInst = null;
+          bh = await this.auditsRecords(bh, parentSpanInst);
+          //appendnew_next_sd_5GOHaKUqTFcj7qM2
+        } catch (e) {
+          return await this.errorHandler(bh, e, 'sd_5GOHaKUqTFcj7qM2');
+        }
+      },
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'post',
+        this.generatedMiddlewares
+      )
+    );
+
+    this.app['get'](
+      `${this.serviceBasePath}/audits/report/pdf`,
+      cookieParser(),
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'pre',
+        this.generatedMiddlewares
+      ),
+
+      async (req, res, next) => {
+        let bh: any = {};
+        try {
+          bh = this.sdService.__constructDefault(
+            { local: {}, input: {} },
+            req,
+            res,
+            next
+          );
+          let parentSpanInst = null;
+          bh = await this.auditsSql(bh, parentSpanInst);
+          //appendnew_next_sd_k4npRjUAVxAoXpEK
+        } catch (e) {
+          return await this.errorHandler(bh, e, 'sd_k4npRjUAVxAoXpEK');
+        }
+      },
+      this.sdService.getMiddlesWaresBySequenceId(
+        null,
+        'post',
+        this.generatedMiddlewares
+      )
+    );
     //appendnew_flow_book_apis_HttpIn
   }
   //   service flows_book_apis
 
+  async callAudit(parentSpanInst, bh) {
+    const spanInst = this.tracerService.createSpan('callAudit', parentSpanInst);
+
+    try {
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.addAuditRecord(bh, parentSpanInst);
+      //appendnew_next_callAudit
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_J9qiAhQ2DCcXIvyx',
+        spanInst,
+        'callAudit'
+      );
+    }
+  }
   //appendnew_flow_book_apis_start
 
   async findAllBooks(bh, parentSpanInst) {
@@ -313,7 +492,7 @@ export class book_apis {
       } else {
         throw new Error('Cannot find the selected config name');
       }
-      let params = undefined;
+      let params = [];
       params = params ? params : [];
       bh.local.result = await new GenericRDBMSOperations().executeSQL(
         connectionName,
@@ -321,7 +500,6 @@ export class book_apis {
         params
       );
       this.tracerService.sendData(spanInst, bh);
-      bh = await this.logAuditDbOperation(bh, parentSpanInst);
       //appendnew_next_addAuditRecord
       return bh;
     } catch (e) {
@@ -331,27 +509,6 @@ export class book_apis {
         'sd_2lotCUu66hk2AHKV',
         spanInst,
         'addAuditRecord'
-      );
-    }
-  }
-
-  async logAuditDbOperation(bh, parentSpanInst) {
-    const spanInst = this.tracerService.createSpan(
-      'logAuditDbOperation',
-      parentSpanInst
-    );
-    try {
-      console.log('Audit DB' + bh.local.result);
-      this.tracerService.sendData(spanInst, bh);
-      //appendnew_next_logAuditDbOperation
-      return bh;
-    } catch (e) {
-      return await this.errorHandler(
-        bh,
-        e,
-        'sd_6rw7UAKLXjcbKTj8',
-        spanInst,
-        'logAuditDbOperation'
       );
     }
   }
@@ -912,6 +1069,540 @@ SELECT EXISTS (
       return bh;
     } catch (e) {
       return await this.errorHandler(bh, e, 'sd_cYW20PtuP2xxBmsQ');
+    }
+  }
+
+  async getByIdQuery(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'getByIdQuery',
+      parentSpanInst
+    );
+    try {
+      bh.local.get_by_id = `select * from books where id=${bh.input.query.id}`;
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.getBookIdSql(bh, parentSpanInst);
+      //appendnew_next_getByIdQuery
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_TnR8Encc0rlpOxJ7',
+        spanInst,
+        'getByIdQuery'
+      );
+    }
+  }
+
+  async getBookIdSql(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'getBookIdSql',
+      parentSpanInst
+    );
+    try {
+      let configObj = this.sdService.getConfigObj(
+        'db-config',
+        'sd_nGyLTupDi90XWiKF'
+      );
+      let connectionName;
+      if (
+        configObj &&
+        configObj.hasOwnProperty('dbOption') &&
+        configObj.dbOption.hasOwnProperty('name')
+      ) {
+        connectionName = configObj.dbOption.name;
+      } else {
+        throw new Error('Cannot find the selected config name');
+      }
+      let params = [];
+      params = params ? params : [];
+      bh.local.response = await new GenericRDBMSOperations().executeSQL(
+        connectionName,
+        bh.local.get_by_id,
+        params
+      );
+      this.tracerService.sendData(spanInst, bh);
+      await this.getBookByIdHttpOut(bh, parentSpanInst);
+      //appendnew_next_getBookIdSql
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_kEcSEUqPmmW8R2Tw',
+        spanInst,
+        'getBookIdSql'
+      );
+    }
+  }
+
+  async getBookByIdHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.status(200).send(bh.local.response);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_wXrOFQ9vXNEmh5in');
+    }
+  }
+
+  async updateQuery(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'updateQuery',
+      parentSpanInst
+    );
+    try {
+      bh.local.record = {
+        isbn: bh.input.body.isbn,
+        title: bh.input.body.title,
+        author: bh.input.body.author,
+        published_year: bh.input.body.published_year,
+      };
+
+      bh.local.update_query = `
+    UPDATE books
+    SET
+        isbn = '${bh.local.record.isbn}',
+        title = '${bh.local.record.title}',
+        author = '${bh.local.record.author}',
+        published_year = ${bh.local.record.published_year}
+    WHERE id = ${bh.input.query.id}
+`;
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.updateRecSql(bh, parentSpanInst);
+      //appendnew_next_updateQuery
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_xGes3X8zCzVnEraW',
+        spanInst,
+        'updateQuery'
+      );
+    }
+  }
+
+  async updateRecSql(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'updateRecSql',
+      parentSpanInst
+    );
+    try {
+      let configObj = this.sdService.getConfigObj(
+        'db-config',
+        'sd_nGyLTupDi90XWiKF'
+      );
+      let connectionName;
+      if (
+        configObj &&
+        configObj.hasOwnProperty('dbOption') &&
+        configObj.dbOption.hasOwnProperty('name')
+      ) {
+        connectionName = configObj.dbOption.name;
+      } else {
+        throw new Error('Cannot find the selected config name');
+      }
+      let params = [];
+      params = params ? params : [];
+      bh.local.response = await new GenericRDBMSOperations().executeSQL(
+        connectionName,
+        bh.local.update_query,
+        params
+      );
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.auditQueryForUpdate(bh, parentSpanInst);
+      //appendnew_next_updateRecSql
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_2fJgm2EhE9eZaHDV',
+        spanInst,
+        'updateRecSql'
+      );
+    }
+  }
+
+  async auditQueryForUpdate(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'auditQueryForUpdate',
+      parentSpanInst
+    );
+    try {
+      bh.local.sql_query = `insert into audits(operation,resource_id,user_id) values('update book',${bh.input.query.id},null)`;
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.callAuditTrigger(bh, parentSpanInst);
+      //appendnew_next_auditQueryForUpdate
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_PpGxLbzLwkSDhU8h',
+        spanInst,
+        'auditQueryForUpdate'
+      );
+    }
+  }
+
+  async callAuditTrigger(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'callAuditTrigger',
+      parentSpanInst
+    );
+    try {
+      bh = await this.callAudit(spanInst, bh);
+      this.tracerService.sendData(spanInst, bh);
+      await this.updateHttpOut(bh, parentSpanInst);
+      //appendnew_next_callAuditTrigger
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_rOYEbtiV9AVGE7Dt',
+        spanInst,
+        'callAuditTrigger'
+      );
+    }
+  }
+
+  async updateHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.status(200).send(bh.local.response);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_9aFXDny19Cq1eeaF');
+    }
+  }
+
+  async deleteQuery(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'deleteQuery',
+      parentSpanInst
+    );
+    try {
+      bh.local.delete_query = `delete from books where id=${bh.input.query.id}`;
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.deleteSql(bh, parentSpanInst);
+      //appendnew_next_deleteQuery
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_bHvFpZGXgezRvuM2',
+        spanInst,
+        'deleteQuery'
+      );
+    }
+  }
+
+  async deleteSql(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan('deleteSql', parentSpanInst);
+    try {
+      let configObj = this.sdService.getConfigObj(
+        'db-config',
+        'sd_nGyLTupDi90XWiKF'
+      );
+      let connectionName;
+      if (
+        configObj &&
+        configObj.hasOwnProperty('dbOption') &&
+        configObj.dbOption.hasOwnProperty('name')
+      ) {
+        connectionName = configObj.dbOption.name;
+      } else {
+        throw new Error('Cannot find the selected config name');
+      }
+      let params = [];
+      params = params ? params : [];
+      bh.local.response = await new GenericRDBMSOperations().executeSQL(
+        connectionName,
+        bh.local.delete_query,
+        params
+      );
+      this.tracerService.sendData(spanInst, bh);
+      await this.deleteBookHttpOut(bh, parentSpanInst);
+      //appendnew_next_deleteSql
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_l3OwmDBVQW2ePwwe',
+        spanInst,
+        'deleteSql'
+      );
+    }
+  }
+
+  async deleteBookHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.status(200).send(bh.local.response);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_HlnP9Th6SmuTIV0X');
+    }
+  }
+
+  async auditsRecords(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'auditsRecords',
+      parentSpanInst
+    );
+    try {
+      let configObj = this.sdService.getConfigObj(
+        'db-config',
+        'sd_nGyLTupDi90XWiKF'
+      );
+      let connectionName;
+      if (
+        configObj &&
+        configObj.hasOwnProperty('dbOption') &&
+        configObj.dbOption.hasOwnProperty('name')
+      ) {
+        connectionName = configObj.dbOption.name;
+      } else {
+        throw new Error('Cannot find the selected config name');
+      }
+      let params = [];
+      params = params ? params : [];
+      bh.local.response = await new GenericRDBMSOperations().executeSQL(
+        connectionName,
+        'select * from audits',
+        params
+      );
+      this.tracerService.sendData(spanInst, bh);
+      await this.auditsHttpOut(bh, parentSpanInst);
+      //appendnew_next_auditsRecords
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_u4p5budWFaB2BAew',
+        spanInst,
+        'auditsRecords'
+      );
+    }
+  }
+
+  async auditsHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.status(200).send(bh.local.response);
+
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_zazwgjHBCHVGN6QW');
+    }
+  }
+
+  async auditsSql(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan('auditsSql', parentSpanInst);
+    try {
+      let configObj = this.sdService.getConfigObj(
+        'db-config',
+        'sd_nGyLTupDi90XWiKF'
+      );
+      let connectionName;
+      if (
+        configObj &&
+        configObj.hasOwnProperty('dbOption') &&
+        configObj.dbOption.hasOwnProperty('name')
+      ) {
+        connectionName = configObj.dbOption.name;
+      } else {
+        throw new Error('Cannot find the selected config name');
+      }
+      let params = [];
+      params = params ? params : [];
+      bh.local.response = await new GenericRDBMSOperations().executeSQL(
+        connectionName,
+        'select * from audits',
+        params
+      );
+      this.tracerService.sendData(spanInst, bh);
+      bh = await this.auditPdfScript(bh, parentSpanInst);
+      //appendnew_next_auditsSql
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_bcLeOpYn4aRSS3st',
+        spanInst,
+        'auditsSql'
+      );
+    }
+  }
+
+  async auditPdfScript(bh, parentSpanInst) {
+    const spanInst = this.tracerService.createSpan(
+      'auditPdfScript',
+      parentSpanInst
+    );
+    try {
+      const puppeteer = require('puppeteer');
+
+      let audits = bh.local.response;
+
+      if (typeof audits === 'string') {
+        audits = JSON.parse(audits);
+      }
+
+      if (!Array.isArray(audits)) {
+        throw new Error('Audit response is not an array');
+      }
+
+      function generateHTML(audits) {
+        return `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Audit Report</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f4f4f4;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <h1>Audit Report</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Operation</th>
+                    <th>Resource ID</th>
+                    <th>User ID</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                ${audits
+                  .map(
+                    (audit) => `
+                    <tr>
+                        <td>${audit.id ?? 'N/A'}</td>
+                        <td>${audit.created_at ?? 'N/A'}</td>
+                        <td>${audit.operation ?? 'N/A'}</td>
+                        <td>${audit.resource_id ?? 'N/A'}</td>
+                        <td>${audit.user_id ?? 'N/A'}</td>
+                    </tr>
+                `
+                  )
+                  .join('')}
+
+            </tbody>
+        </table>
+
+    </body>
+    </html>
+    `;
+      }
+
+      // 5. Generate PDF Buffer
+      async function generateAuditPDF(audits) {
+        const htmlContent = generateHTML(audits);
+
+        const browser = await puppeteer.launch();
+
+        try {
+          const page = await browser.newPage();
+
+          await page.setContent(htmlContent, {
+            waitUntil: 'networkidle0',
+          });
+
+          const pdfBuffer = await page.pdf({
+            format: 'A4',
+            printBackground: true,
+          });
+
+          // Store PDF Buffer in Neutrinos
+          bh.local.pdf_buffer = pdfBuffer;
+
+          console.log('PDF generated successfully');
+          console.log('PDF Buffer size:', pdfBuffer.length);
+        } finally {
+          await browser.close();
+        }
+      }
+
+      // 6. Execute
+      await generateAuditPDF(audits);
+
+      this.tracerService.sendData(spanInst, bh);
+      await this.auditPdfHttpOut(bh, parentSpanInst);
+      //appendnew_next_auditPdfScript
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(
+        bh,
+        e,
+        'sd_e7IUkCjt5U069YRo',
+        spanInst,
+        'auditPdfScript'
+      );
+    }
+  }
+
+  async auditPdfHttpOut(bh, parentSpanInst) {
+    try {
+      bh.web.res.set({
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': 'attachment; filename="audit-report.pdf"',
+      });
+
+      const readable = new Readable();
+      readable._read = () => {}; // _read is required but you can noop it
+      // setting buffer
+      readable.push(bh.local.pdf_buffer);
+      readable.push(null);
+      // setting status
+      bh.web.res.status(200);
+      readable.pipe(bh.web.res);
+      bh.readable = readable;
+      return bh;
+    } catch (e) {
+      return await this.errorHandler(bh, e, 'sd_Out5junUTW0kzYvh');
     }
   }
 
