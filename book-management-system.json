@@ -1,0 +1,13 @@
+{
+    "displayName": "book-management-system",
+    "appName": "book-management-system",
+    "description": "backend apis of book management system",
+    "lastModified": "2026-12-09T11:38:03.093Z",
+    "imgSourcePath": "",
+    "version": "1.0.0",
+    "appType": "apiOnly",
+    "templateName": "blank",
+    "createDate": "2026-12-09T11:38:01.341Z",
+    "analyticsId": "0c89967e-07a2-9a0c-ff13-1379eab620d6",
+    "createdStudioVersion": "9.3.0"
+}

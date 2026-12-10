@@ -1,0 +1,9 @@
+//CORE_REFERENCE_IMPORTS
+//CORE_REFERENCE_IMPORT-book_apis-SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw
+import { book_apis as SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw } from './sd-services/book_apis';
+
+export const UserRoutes = [
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY
+//CORE_REFERENCE_PUSH_TO_ROUTE_ARRAY-book_apis-SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw
+SSD_SERVICE_ID_sd_J4o1MQUZSqUBtxrw,
+];

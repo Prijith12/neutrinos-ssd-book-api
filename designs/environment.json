@@ -1,0 +1,68 @@
+{
+    "TYPE": {
+        "name": "TYPE",
+        "properties": {
+            "production": "client",
+            "ssdURL": "client",
+            "tenantName": "client",
+            "appName": "client",
+            "namespace": "client",
+            "useDefaultExceptionUI": "client",
+            "isIDSEnabled": "client",
+            "SSD_BASE_PATH": "server",
+            "SSD_DEFAULT_PORT": "server",
+            "webAppMountpoint": "both",
+            "CLOCK_TOLERANCE": "server",
+            "NGFORAGE_MOBILE_DRIVER": "client",
+            "DB_HOST": "server",
+            "DB_PORT": "server",
+            "DB_USER_NAME": "server",
+            "DB_PASSWORD": "server",
+            "DB_NAME": "server"
+        }
+    },
+    "dev": {
+        "name": "dev",
+        "properties": {
+            "production": false,
+            "ssdURL": "http://localhost:8081/api/",
+            "tenantName": "neutrinos-training",
+            "appName": "book-management-system",
+            "namespace": "com.neutrinos-training.book-management-system",
+            "useDefaultExceptionUI": true,
+            "isIDSEnabled": "false",
+            "SSD_BASE_PATH": "/api",
+            "SSD_DEFAULT_PORT": "8000",
+            "webAppMountpoint": "web",
+            "CLOCK_TOLERANCE": "5",
+            "NGFORAGE_MOBILE_DRIVER": "INDEXED_DB",
+            "DB_HOST": "localhost",
+            "DB_PORT": "3306",
+            "DB_USER_NAME": "ssd_app",
+            "DB_PASSWORD": "Password",
+            "DB_NAME": "book_management_system"
+        }
+    },
+    "prod": {
+        "name": "prod",
+        "properties": {
+            "production": true,
+            "ssdURL": "http://localhost:8081/api/",
+            "tenantName": "neutrinos-training",
+            "appName": "book-management-system",
+            "namespace": "com.neutrinos-training.book-management-system",
+            "useDefaultExceptionUI": true,
+            "isIDSEnabled": "false",
+            "SSD_BASE_PATH": "/api",
+            "SSD_DEFAULT_PORT": "8000",
+            "webAppMountpoint": "web",
+            "CLOCK_TOLERANCE": "5",
+            "NGFORAGE_MOBILE_DRIVER": "INDEXED_DB",
+            "DB_HOST": "localhost",
+            "DB_PORT": "3306",
+            "DB_USER_NAME": "ssd_app",
+            "DB_PASSWORD": "Password",
+            "DB_NAME": "book_management_system"
+        }
+    }
+}
